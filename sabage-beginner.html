@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>初心者向け！サバゲーとは？　準備やルールを徹底解説！</title>
+
+  <!-- 本文用フォント -->
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+  <!-- ヘッダ用 和風寄せ -->
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #eceaea; /* 灰色で統一 */
+      --header: #bdb76b;
+      --deep-green: #1b5e20;
+      --maxw: 1100px;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #000;
+      font-family: "BIZ UDPGothic", system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+      line-height: 1.9;
+    }
+
+    /* 固定ヘッダ */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: var(--header);
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    }
+    .site-header__inner {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .site-title {
+      margin: 0;
+      font-family: "Shippori Mincho","BIZ UDPGothic",serif;
+      font-weight: 700;
+      letter-spacing: .12em;
+      font-size: clamp(20px, 2.5vw, 26px);
+    }
+    .site-title a {
+      text-decoration: none;
+      color: var(--deep-green);
+    }
+
+    /* メインの幅：PCでは中央5分の3くらい */
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 92px 16px 56px;
+      display: flex;
+      justify-content: center;
+    }
+    .content {
+      width: 60%;
+      min-width: 280px;
+    }
+
+    /* 表題 */
+    .page-title {
+      margin: 0 0 8px;
+      font-weight: 700;
+      font-size: clamp(24px, 3.4vw, 36px);
+      white-space: pre-line; /* \n を効かせる */
+    }
+    .date {
+      font-size: .9rem;
+      margin-bottom: 14px;
+    }
+    .title-image {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 16px rgba(0,0,0,.16);
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    /* 目次 */
+    .toc {
+      margin: 26px auto 38px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 14px rgba(0,0,0,.05);
+    }
+    .toc-title {
+      text-align: center;
+      font-weight: 700;
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+    .toc ol {
+      margin: 0;
+      padding-left: 1.4em;
+    }
+    .toc li {
+      margin: 8px 0;
+    }
+    .toc a {
+      color: #000;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(0,0,0,.3);
+    }
+    .toc a:hover {
+      border-bottom-color: transparent;
+    }
+
+    /* 見出し */
+    .heading-lg {
+      margin: 28px 0 14px;
+      background: var(--deep-green);
+      color: #fff;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: clamp(18px, 2.5vw, 22px);
+    }
+    /* 大見出しをクリック→目次に戻る */
+    .heading-lg a {
+      color: #fff;
+      text-decoration: none;
+      display: block;
+    }
+
+    .section-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,.08);
+    }
+
+    .heading-md {
+      margin: 24px 0 10px;
+      display: grid;
+      grid-template-columns: 6px 1fr;
+      gap: 12px;
+      font-weight: 700;
+      font-size: clamp(16px, 2.1vw, 19px);
+    }
+    .heading-md::before {
+      content: "";
+      display: block;
+      background: var(--deep-green);
+      border-radius: 4px;
+      min-height: 26px;
+    }
+    .heading-sm {
+      margin: 18px 0 8px;
+      font-weight: 700;
+      font-size: clamp(15px, 2.0vw, 18px);
+    }
+
+    /* フッター */
+    footer {
+      margin-top: 42px;
+      padding: 22px 12px 40px;
+      text-align: center;
+      border-top: 1px solid rgba(0,0,0,.06);
+    }
+    .to-top {
+      display: inline-block;
+      background: var(--deep-green);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(0,0,0,.18);
+    }
+
+    /* レスポンシブ */
+    @media (max-width: 1024px) {
+      .content {
+        width: 90%;
+      }
+    }
+    @media (max-width: 600px) {
+      .wrap {
+        padding: 84px 10px 50px;
+      }
+      .content {
+        width: 100%;
+      }
+      .toc {
+        padding: 14px 14px;
+      }
+      .title-image {
+        border-radius: 6px;
+      }
+    }
+
+    a:focus {
+      outline: 3px solid #4c9aff;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- ページ全体ヘッダ -->
+  <header class="site-header" role="banner">
+    <div class="site-header__inner">
+      <h1 class="site-title"><a href="#top">あたぎの部屋</a></h1>
+    </div>
+  </header>
+
+  <main class="wrap" role="main">
+    <article class="content">
+
+      <!-- 表題 -->
+      <h2 class="page-title">初心者向け！サバゲーとは？準備やルールを徹底解説！</h2>
+      <p class="date">最終更新日時：2025年10月30日</p>
+      <img src="sabage-beginner-title.jpg" alt="サバゲー初心者向けタイトル画像" class="title-image" loading="lazy" />
+
+      <!-- 概要 -->
+      <p>
+        サバイバルゲーム（サバゲー）は、リアリティやスリルが味わえる新感覚スポーツです。友人、同僚そして新たな仲間と一緒に戦略を練り、リアルな戦闘シミュレーションを楽しむことができるため、初心者から経験者まで幅広い層に支持されています。<br><br>
+        本記事では、サバゲー愛好家がサバゲーの魅力について徹底解説します。<br><br>
+        サバゲーの基本から必要な装備、初めての方へのアドバイスなど、サバゲーの世界に飛び込むための情報をたっぷりお届けしますので、是非最後までお読み下さい。
+      </p>
+
+      <!-- 目次 -->
+      <nav id="toc" class="toc" aria-label="目次">
+        <div class="toc-title">目次</div>
+        <ol>
+          <li><a href="#sec1">サバゲーとは</a></li>
+          <li><a href="#sec2">安全と基礎マナー</a></li>
+          <li><a href="#sec3">必要な装備や準備</a></li>
+          <li><a href="#sec4">エアソフトガンの基礎</a></li>
+          <li><a href="#sec5">ゲームの流れ</a></li>
+        </ol>
+      </nav>
+
+      <!-- 本文ここから -->
+
+      <!-- １．サバゲーとは -->
+      <section id="sec1" aria-labelledby="sec1-title">
+        <h3 id="sec1-title" class="heading-lg"><a href="#toc">１．サバゲーとは</a></h3>
+        <img src="sabage-beginner-pic1.jpg" alt="サバゲーとはを説明する画像" class="section-image" loading="lazy" />
+        <p>
+          大人から子供まで幅広い年齢層から愛されており、初心者から上級者までが楽しめるサバゲーですが、これほど多くの人々に支持される理由は一体何でしょうか？<br><br>
+          これから、サバゲーが持つさまざまな魅力について詳しく見ていきます。サバゲーの魅力ポイントを知ることで、その楽しさや奥深さをより一層理解できるはずです。<br><br>
+          それでは、具体的な魅力について一緒に見ていきましょう。
+        </p>
+
+        <h4 class="heading-md">リアルな体験</h4>
+        <p>
+          サバゲーの最大の魅力の一つは、戦略とチームワークが求められる点です。プレイヤーはチームメイトと連携し、敵チームを倒すための戦略を立てます。フィールドの地形を活かした作戦や、仲間とのコミュニケーションを駆使して、勝利を目指す過程はサバイバルな世界を楽しめるポイントです。この過程で自然とチームワークが培われ、仲間との絆が深まるのも大きな魅力です。
+        </p>
+
+        <h4 class="heading-md">運動不足解消</h4>
+        <p>
+          サバゲーは全身を使うスポーツです。走ったり、しゃがんだり、伏せたりと、さまざまな動きを行うため、運動不足の解消にも役立ちます。また、アウトドアで行うことが多いため、自然の中で体を動かすことでリフレッシュ効果も得られます。楽しみながら運動できる点も、サバゲーの大きな魅力です。
+        </p>
+
+        <h4 class="heading-md">多様な装備とカスタマイズ</h4>
+        <p>
+          サバゲーのもう一つの魅力は、多様な装備とカスタマイズの楽しさです。エアソフトガンや防具、服装など、自分の好みに合わせて装備を揃えることができます。装備の種類は豊富で、自分だけのカスタマイズをすることが可能です。これにより、自分の個性を反映させたスタイルでゲームに参加できるのも、サバゲーの醍醐味です。
+        </p>
+
+        <h4 class="heading-md">ストレス解消</h4>
+        <p>
+          日常のストレスを発散する手段としてもサバゲーは非常に効果的です。集中してゲームに取り組むことで、仕事や日常の悩みを忘れ、心身ともにリフレッシュすることができます。非日常な没入体験がストレス解消に繋がり、ゲーム終了後には爽快感が得られることでしょう。
+        </p>
+
+        <h4 class="heading-md">コミュニティと交流</h4>
+        <p>
+          サバゲーを通じて、同じ趣味を持つ仲間と出会うことができます。定期的に開催される定例会と呼ばれるイベントでは、新たな友人を作る機会が多く、コミュニティ活動を楽しむことができます。共通の趣味を通じて知り合う仲間とは、深い友情が築かれることが多く、サバゲーは人とのつながりを広げる素晴らしい機会を提供してくれます。
+        </p>
+      </section>
+
+      <!-- ２．安全と基礎マナー -->
+      <section id="sec2" aria-labelledby="sec2-title">
+        <h3 id="sec2-title" class="heading-lg"><a href="#toc">２．安全と基礎マナー</a></h3>
+        <img src="sabage-beginner-pic2.jpg" alt="サバゲーの安全と基礎マナーの画像" class="section-image" loading="lazy" />
+
+        <h4 class="heading-md">安全対策</h4>
+        <p>
+          サバゲーではとにかく「安全第一」です。目を保護するためにゴーグルの着用が必須です。プレイ中は常にゴーグルを着用し、安全を確保しましょう。また、顔や手を保護するための装備も重要です。特に初心者は、フェイスガードやグローブを着用し、安全性の高い防具選びを心掛けましょう。エアガンの初速は時速300キロにも達します。目に入れば失明する可能性があるので十分な安全対策をしましょう。
+        </p>
+
+        <h4 class="heading-md">基本的なルールの理解</h4>
+
+        <h5 class="heading-sm">フィールドのルール</h5>
+        <p>
+          各フィールドには独自のルールが存在します。ゲーム開始前にルールをよく理解し、守るようにしましょう。特に安全に関するルールは厳守が必要です。理解ができない場合は積極的にコミュニケーションをとってみましょう。
+        </p>
+
+        <h5 class="heading-sm">セーフティゾーン</h5>
+        <p>
+          各フィールドには待機や休憩を目的とした「セーフティゾーン」と呼ばれるエリアが必ず存在します。このエリアでは、発砲することや銃にマガジンを入れる行為は固く禁止されています。プレイが終わってセーフティゾーンに戻る際は、玉抜きを行い銃からマガジンを抜くことを忘れないようにしましょう。
+        </p>
+
+        <h5 class="heading-sm">ヒット判定</h5>
+        <p>
+          サバゲーでは、自分が撃たれた場合に「ヒット」として自己申告することが求められます。正直にヒットを申告することが、フェアプレイの基本です。自己申告しない行為を「ゾンビ行為」と呼びます。ゾンビ行為をすると相手チームとのトラブルの原因にもなるので絶対にやめましょう。
+        </p>
+      </section>
+
+      <!-- ３．必要な装備や準備 -->
+      <section id="sec3" aria-labelledby="sec3-title">
+        <h3 id="sec3-title" class="heading-lg"><a href="#toc">３．必要な装備や準備</a></h3>
+        <img src="sabage-beginner-pic3.jpg" alt="サバゲーに必要な装備や準備の画像" class="section-image" loading="lazy" />
+        <p>
+          サバゲーを始めるにあたって、適切な装備と準備は欠かせません。安全に、そして最大限に楽しむためには、基本的な装備を揃え、事前にしっかりと準備することが大切です。<br><br>
+          このセクションでは、サバゲー初心者が知っておくべき基本的な装備や、ゲームに臨むための準備について詳しく解説します。これらのポイントを押さえておけば、初めてのサバゲーでも安心して参加できることでしょう。<br><br>
+          それでは、必要な装備と準備について見ていきましょう。
+        </p>
+
+        <h4 class="heading-md">基本的な装備</h4>
+
+        <h5 class="heading-sm">エアソフトガン</h5>
+        <p>
+          サバゲーで使用するエアソフトガンは、電動ガン、ガスガン、スプリングガンなど、さまざまな種類があります。初心者には扱いやすい電動ガンがオススメです。購入する際には、安全基準を満たしているものを選びましょう。
+        </p>
+
+        <h5 class="heading-sm">防具</h5>
+        <p>
+          安全にサバゲーを楽しむためには、適切な防具が必要です。ゴーグルやフェイスガードは必須で、目や顔を保護します。さらに、ボディアーマーや膝当てなども着用すると安心です。
+        </p>
+
+        <h5 class="heading-sm">服装</h5>
+        <p>
+          サバゲーに適した服装として、動きやすく、頑丈な迷彩服や長袖シャツ、長ズボンが推奨されます。屋外のサバゲ―では自然の中でのプレイが多いため、汚れてもよい服装を選びましょう。また、しっかりしたブーツや運動靴を履くことも重要です。
+        </p>
+
+        <h5 class="heading-sm">シューズ</h5>
+        <p>
+          動きやすいシューズを選びましょう。森などの屋外フィールドでは、雨などでぬかるんでいる場所もあるのでブーツなどがおすすめです。室内であれば目立たないスニーカーで十分でしょう。フィールドに合わせてシューズを選ぶことをおすすめします。
+        </p>
+
+        <h4 class="heading-md">カスタマイズの楽しみ</h4>
+        <p>
+          サバゲーの楽しさの一つは、装備を自分好みにカスタマイズできることです。エアソフトガンには、さまざまなアクセサリーを取り付けることができます。例として、スコープやライト、フォアグリップなどがあります。また、迷彩パターンやカラーリングも自由に選べるため、自分だけの装備を作り上げる楽しみがあります。
+        </p>
+
+        <h4 class="heading-md">フィールド選び</h4>
+        <p>
+          初めてサバゲーをする場合、初心者に優しいフィールドを選ぶことが重要です。フィールドは都市型、森林型、CQB（近接戦闘）型など、さまざまな種類があります。初めての場合は、広くて見通しの良いフィールドがオススメです。また、フィールドごとにルールや特徴が異なるため、事前に確認しておくことも大切です。
+        </p>
+
+        <h4 class="heading-md">準備と心構え</h4>
+        <p>
+          サバゲー初心者は、初めてのプレイでいくつかの共通するミスを犯しがちです。これらのミスを事前に把握し、対策を講じることで、より楽しく安全にサバゲーを楽しむことができます。ここでは、初心者が陥りやすいミスとその対策について解説します。
+        </p>
+
+        <h5 class="heading-sm">体力づくり</h5>
+        <p>
+          サバゲーは体力を使うスポーツです。普段から軽い運動を心がけ、体力をつけておくとより楽しめます。
+        </p>
+
+        <h5 class="heading-sm">ルールの確認</h5>
+        <p>
+          各フィールドには独自のルールがあります。事前にルールを確認し、守るようにしましょう。また、安全に関するルールも厳守することが重要です。
+        </p>
+
+        <h5 class="heading-sm">心構え</h5>
+        <p>
+          サバゲーは楽しむことが最も大切です。他のプレイヤーとフェアに戦い、お互いにリスペクトし合うことを心がけましょう。初めてのプレイでは、経験者にアドバイスを求めると良いでしょう。
+        </p>
+      </section>
+
+      <!-- ４．エアソフトガンの基礎 -->
+      <section id="sec4" aria-labelledby="sec4-title">
+        <h3 id="sec4-title" class="heading-lg"><a href="#toc">４．エアソフトガンの基礎</a></h3>
+        <img src="sabage-beginner-pic4.jpg" alt="エアソフトガンの基礎を説明する画像" class="section-image" loading="lazy" />
+        <p>
+          エアガンとは「エアソフトガン（遊戯銃）」の略語で、皆さんも一度は聞いたことがあるであろう「BB弾」を発射することのできる銃の形をした玩具（オモチャ）のことを言います。
+        </p>
+
+        <h4 class="heading-md">エアソフトガンの種類</h4>
+        <p>
+          エアソフトガンは大きく3つの種類に分けられています。これらは一貫して圧縮した空気を一気に放出することでBB弾を発射する構造で ”どの気体をどう圧縮するのか” によって「エアコッキングガン」「電動ガン」「ガスガン」と種類が分かれます。
+        </p>
+
+        <h5 class="heading-sm">エアコッキングガン</h5>
+        <p>
+          エアコッキングガンはエアソフトガンの元祖であり、最も一般的な遊戯銃です。また、エアコッキングガンは「エアコキ」という略称で呼ばれることが一般的です。<br>
+          エアコキは空気を圧縮するためにピストンを動かすのは手動なため、動力源は自分自身となります。なお、後ほどご紹介する電動ガンやガスガンのような電気やガスなどの動力源（パワーソース）が不要なため、エアコキ本体とBB弾さえあれば撃てるのは初心者にとっては嬉しいポイントです。
+        </p>
+
+        <h5 class="heading-sm">電動ガン</h5>
+        <p>
+          電動ガンは文字通り「電気」を使用することで動作するエアソフトガンです。主にバッテリーを動力源としていて、エアコキでは自身で行っていたコッキング動作をすべてモーターが担ってくれるため、気軽に連射することができることが最大の魅力となっています。
+        </p>
+
+        <h5 class="heading-sm">ガスガン</h5>
+        <p>
+          ガスガンはその名の通り「ガス」を使用することで動作するエアソフトガンになります。動力源としては、フロンガスやCO2などのすでに圧縮されている気体をトリガーを引くことで放出し、BB弾を発射します。そのため気体を圧縮する構造は存在しておらず、トリガーを引くだけという簡単な動作でBB弾を発射することができます。<br>
+          近年では「ガスブローバック」と呼ばれる動作部分がブローバックする機構を持ったガスガンも発売されており、実銃に近い動作や反動を体感することができます。
+        </p>
+
+        <h4 class="heading-md">エアガンの仕組み</h4>
+        <p>
+          トリガーを引くことで、動力が解放され弾が発射されます。近年のエアガンはホップアップシステムという技術が採用されています。これはBB弾にバックスピンをかけることで生まれる浮力を利用し、まっすぐ、より遠くまでBB弾を飛ばすことができる画期的なシステムとなっています。<br>
+          また、ホップアップシステムには「可変ホップアップシステム」というものも存在しており、このモデルでは自身の好みやフィールドに合わせて射程や弾道の調整を行うことができます。
+        </p>
+      </section>
+
+      <!-- ５．ゲームの流れ -->
+      <section id="sec5" aria-labelledby="sec5-title">
+        <h3 id="sec5-title" class="heading-lg"><a href="#toc">５．ゲームの流れ</a></h3>
+        <img src="sabage-beginner-pic5.jpg" alt="サバゲーのゲームの流れを表す画像" class="section-image" loading="lazy" />
+        <p>
+          エントリー、装備や銃の準備、弾速チェック、レギュレーション説明などが終わると、いよいよゲーム開始です。<br><br>
+          １ゲームの所要時間は、室内で10分～20分、屋外で20分～30分程度です。ゲームが終わると10分ほどの休憩時間がもうけられ、その後次のゲームがスタートします。このサイクルを繰り返してゲームが進められていきます。<br><br>
+          ゲームの内容はいくつもありますが、２チームに分かれて敵陣においてあるフラッグを先に奪取する「フラッグ戦」、そしてどちらかのチームが全員ヒットされるまでゲームを続ける「殲滅戦」の２種類が一般的です。
+        </p>
+
+        <h4 class="heading-md">ゲーム開始前</h4>
+        <p>
+          ゲームマスターからゲーム開始のアナウンスがあれば、いよいよゲームエリアへの入場です。
+        </p>
+
+        <h5 class="heading-sm">ゲームエリアへの入場前に、ゴーグルを着用する</h5>
+        <p>
+          どこのフィールドでも、ゲームエリアへの入場前にゴーグルを着用するように言われています。安全に遊ぶためにも忘れないようにしましょう。
+        </p>
+
+        <h5 class="heading-sm">ゲームエリアへの入場前に、マガジン（弾倉）を差さない</h5>
+        <p>
+          気がはやるとマガジンを差してしまいそうになりますが、ゲームエリアや試射場以外でマガジンを差すのは厳禁です。マガジンを差すのは、スタート地点に着いてからで良いでしょう。また、セーフティは解除しないようにしましょう。
+        </p>
+
+        <h5 class="heading-sm">スタート地点の確認</h5>
+        <p>
+          自チームのスタート地点はどこなのか入場前に確認しておきましょう。スタート地点が複数あるフィールドもあるので、広大なフィールドだと迷子になります。
+        </p>
+
+        <h4 class="heading-md">ゲームの開始とゲーム中の心得</h4>
+        <p>
+          ゲームエリアへの参加者の入場が終わると、ゲームマスターの開始を合図にゲームスタートです。銃のセーフティを解除し侵攻しましょう。ゲーム中にも気を付けたい点がいくつかあります。
+        </p>
+
+        <h5 class="heading-sm">銃のセーフティが解除されているか</h5>
+        <p>
+          相手を見つけて撃つチャンスが来た時に、セーフティが掛かって撃てなかったということが無いように、セーフティがしっかり解除されていることを確認しましょう。
+        </p>
+
+        <h5 class="heading-sm">味方を撃たない</h5>
+        <p>
+          あたりまえのことと思われがちですが、味方撃ち（フレンドリーファイア）は、初心者だけでなくベテランでもやってしまいます。撃つ時は出来るだけ敵味方を区別するために腕に巻くマーカーを確認しましょう。もし味方撃ちをやってしまっても、相手が分かるなら、ゲーム終了後に謝りに行けば大丈夫です。
+        </p>
+
+        <h5 class="heading-sm">過剰な撃ち込み（オーバーキル）は極力避ける</h5>
+        <p>
+          この点はなかなか難しいです。相手に当たったのにそれが分かりにくい状況もありますし、過剰な撃ち込みの基準があるわけではありません。ヒットコールがあったらそれ以上は撃ち込まないように注意しましょう。
+        </p>
+
+        <h5 class="heading-sm">ゴーグルは絶対外さない</h5>
+        <p>
+          ゴーグルはゲームエリアを出るまでは絶対外さないようにしましょう。暑さやレンズの曇りから外したい気持ちは良くわかるのですが、弾が飛び交う中を通ることになるので、ケガを避ける為にもゴーグルは外さないようにしましょう。
+        </p>
+
+        <h4 class="heading-md">撃たれて退場する際の注意</h4>
+        <p>
+          時間終了まで生き残れれば良いですが、時間終了前に撃たれてしまうと、ゲームエリアから退場することになります。
+        </p>
+
+        <h5 class="heading-sm">ヒットコールとヒットアピールはしっかり行う</h5>
+        <p>
+          ヒットされたら（弾が当たったら）、「ヒット！」を言いつつ銃や手を上げましょう。距離があると声が届いていなかったりするので、なるべく大きな声と手ぶり身振りで周りにアピールをしましょう。前述のオーバーキルをされることは避けることができます。
+        </p>
+
+        <h5 class="heading-sm">ヒットアピールをしながら出口へ向かう</h5>
+        <p>
+          ヒットされてしまうとゲームエリアの出口へ向かうのですが、その際片手、できれば両手を上げたまま向かうようにしましょう。両手を下げて普通に歩いていると撃たれることがよくあります。近い人には雰囲気で撃たれて退場しているところだとわかるかもしれませんが、遠く離れた人には分かりません。ヒット者だということが分かるようにフィールド出口に向かいましょう。
+        </p>
+
+        <h4 class="heading-md">ゲームエリアから出る際の注意</h4>
+        <p>
+          時間終了やヒットにより、ゲームエリアから出ることになりますが、その際の気を付けたいことが2点あります。
+        </p>
+
+        <h5 class="heading-sm">マガジンを抜き、残弾処理を行う</h5>
+        <p>
+          ゲームエリアの出口には、残弾処理を行う箱などが用意されているので、残弾（銃の中に残っている弾）を処理しましょう。マガジンを銃から抜き、残弾処理箱へ向けて３発ほど撃ちましょう。銃によるのですが、1､2発ほど銃の中に弾が残っている場合があります。また、残弾処理後にマガジンを間違って差さないように気をつけましょう。
+        </p>
+
+        <h5 class="heading-sm">銃のセーフティを掛ける</h5>
+        <p>
+          銃のセーフティをかけてから出口から出るようにしましょう。次のゲームまでは基本的に撃つことはないので、安全対策としてしっかり行いましょう。
+        </p>
+      </section>
+
+      <!-- フッター -->
+      <footer role="contentinfo">
+        <a href="#top" class="to-top">トップに戻る</a>
+      </footer>
+
+    </article>
+  </main>
+</body>
+</html>
